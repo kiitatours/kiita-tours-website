@@ -5,3 +5,6 @@ dist
 temporary-screenshots/
 .env
 .DS_Store
+
+# Local brand source files (Element Agency package, Facebook exports, preview tool) — never deploy
+brand_assets/

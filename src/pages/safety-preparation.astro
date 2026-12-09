@@ -1,6 +1,7 @@
 ---
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
-const logo            = `${base}/Kiita-Tours-Logo.png`;
+const logo            = `${base}/branding/kiita-tours-icon-dark.svg`;
+const footerLogo      = `${base}/branding/kiita-tours-logo-dark.svg`;
 const arcticImg       = `${base}/arctic-ocean-gravel-pits.JPG`;
 const gearShirt       = `${base}/insulated-shirt.jpg`;
 const gearSweater     = `${base}/sweater.jpg`;
@@ -28,9 +29,9 @@ const gearSkiPants    = `${base}/ski-pants.jpg`;
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-  <link rel="icon"             type="image/png" href={`${base}/Kiita-Tours-Logo.png`} />
-  <link rel="shortcut icon"    type="image/png" href={`${base}/Kiita-Tours-Logo.png`} />
-  <link rel="apple-touch-icon"                  href={`${base}/Kiita-Tours-Logo.png`} />
+  <link rel="icon"             href={`${base}/branding/kiita-tours-favicon.ico`} sizes="16x16 32x32 48x48" />
+  <link rel="icon"             type="image/png" sizes="192x192" href={`${base}/branding/kiita-tours-favicon-192.png`} />
+  <link rel="apple-touch-icon" href={`${base}/branding/kiita-tours-apple-touch-icon.png`} />
 
   <title>Safety &amp; Preparation | Kiita Tours — Arctic Tours in Utqiaġvik, Alaska</title>
   <meta name="description" content="Everything you need to know before your Arctic tour with Kiita Tours. Gear guidance, seasonal temperatures, what to expect, and how Robin Mongoyak approaches guest safety in Utqiaġvik, Alaska." />
@@ -41,7 +42,7 @@ const gearSkiPants    = `${base}/ski-pants.jpg`;
   <meta property="og:url"         content="https://kiitatours.com/safety-preparation" />
   <meta property="og:title"       content="Safety &amp; Preparation | Kiita Tours" />
   <meta property="og:description" content="Gear guide, seasonal temperatures, and what to expect on an Arctic tour in Utqiaġvik. Come prepared and tour with confidence." />
-  <meta property="og:image"       content="https://kiitatours.com/whalebone-arch-sunset.jpg" />
+  <meta property="og:image"       content="https://kiitatours.com/branding/kiita-tours-social-sharing.jpg" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -56,11 +57,13 @@ const gearSkiPants    = `${base}/ski-pants.jpg`;
 
     /* ── Tokens ─────────────────────────────────── */
     :root {
-      --navy:   #0d1b2a;
-      --navy-d: #081320;
-      --teal:   #4ecdc4;
-      --amber:  #f4a261;
-      --ice:    #f5f5f0;
+      --navy:   #29454A;
+      --navy-d: #1F363A;
+      --teal:   #00B2A2;
+      --amber:  #FBB03C;
+      --green:  #B1D789;
+      --ice:    #FBF2CA;
+      --paper:  #FBF8EE;
       --ink:    #1a1a2e;
       --r-serif: 'Lora', Georgia, serif;
       --r-sans:  'Inter', system-ui, sans-serif;
@@ -70,7 +73,7 @@ const gearSkiPants    = `${base}/ski-pants.jpg`;
     /* ── Base ───────────────────────────────────── */
     body {
       font-family: var(--r-sans);
-      background: var(--ice);
+      background: var(--paper);
       color: var(--ink);
       line-height: 1;
     }
@@ -148,29 +151,29 @@ const gearSkiPants    = `${base}/ski-pants.jpg`;
       font-size: 0.9375rem;
       padding: 0.9375rem 1.875rem;
     }
-    .btn-teal:hover { opacity: 0.92; box-shadow: 0 8px 28px rgba(78,205,196,0.35); }
+    .btn-teal:hover { opacity: 0.92; box-shadow: 0 8px 28px rgba(0,178,162,0.35); }
 
     .btn-ghost-light {
       background: transparent;
       color: var(--ice);
       font-size: 0.9375rem;
       padding: 0.9375rem 1.875rem;
-      border: 1.5px solid rgba(245,245,240,0.28);
+      border: 1.5px solid rgba(251,242,202,0.28);
     }
-    .btn-ghost-light:hover { border-color: rgba(245,245,240,0.65); }
+    .btn-ghost-light:hover { border-color: rgba(251,242,202,0.65); }
 
     .btn-dark-sm {
-      background: rgba(13,27,42,0.08);
+      background: rgba(31,54,58,0.08);
       color: var(--ink);
       font-size: 0.8125rem;
       padding: 0.6875rem 1.25rem;
-      border: 1.5px solid rgba(13,27,42,0.14);
+      border: 1.5px solid rgba(31,54,58,0.14);
     }
-    .btn-dark-sm:hover { background: rgba(13,27,42,0.14); }
+    .btn-dark-sm:hover { background: rgba(31,54,58,0.14); }
 
     @keyframes cta-pulse {
-      0%, 100% { box-shadow: 0 0 0 0 rgba(78,205,196,0.5); }
-      60%       { box-shadow: 0 0 0 12px rgba(78,205,196,0); }
+      0%, 100% { box-shadow: 0 0 0 0 rgba(0,178,162,0.5); }
+      60%       { box-shadow: 0 0 0 12px rgba(0,178,162,0); }
     }
     .btn-cta-primary {
       animation: cta-pulse 2.8s ease-out infinite;
@@ -183,7 +186,7 @@ const gearSkiPants    = `${base}/ski-pants.jpg`;
       position: sticky;
       top: 0;
       z-index: 100;
-      background: rgba(13,27,42,0.92);
+      background: rgba(31,54,58,0.92);
       backdrop-filter: blur(14px);
       -webkit-backdrop-filter: blur(14px);
       border-bottom: 1px solid rgba(255,255,255,0.06);
@@ -221,7 +224,7 @@ const gearSkiPants    = `${base}/ski-pants.jpg`;
     .nav-link {
       font-size: 0.875rem;
       font-weight: 500;
-      color: rgba(245,245,240,0.65);
+      color: rgba(251,242,202,0.65);
       transition: color 0.2s ease;
     }
     .nav-link:hover { color: var(--teal); }
@@ -253,15 +256,15 @@ const gearSkiPants    = `${base}/ski-pants.jpg`;
       position: absolute;
       inset: 0;
       background: linear-gradient(to bottom,
-        rgba(13,27,42,0.55) 0%,
-        rgba(13,27,42,0.85) 60%,
-        rgba(13,27,42,0.98) 100%
+        rgba(31,54,58,0.55) 0%,
+        rgba(31,54,58,0.85) 60%,
+        rgba(31,54,58,0.98) 100%
       );
     }
     .page-hero-glow {
       position: absolute;
       inset: 0;
-      background: radial-gradient(ellipse at 30% 50%, rgba(78,205,196,0.06) 0%, transparent 60%);
+      background: radial-gradient(ellipse at 30% 50%, rgba(0,178,162,0.06) 0%, transparent 60%);
       pointer-events: none;
     }
     .page-hero-content {
@@ -280,7 +283,7 @@ const gearSkiPants    = `${base}/ski-pants.jpg`;
     }
     .page-hero-sub {
       font-size: clamp(1rem, 1.8vw, 1.125rem);
-      color: rgba(245,245,240,0.68);
+      color: rgba(251,242,202,0.68);
       line-height: 1.72;
       max-width: 46ch;
     }
@@ -290,15 +293,15 @@ const gearSkiPants    = `${base}/ski-pants.jpg`;
       gap: 0.5rem;
       margin-bottom: 2.5rem;
       font-size: 0.8rem;
-      color: rgba(245,245,240,0.35);
+      color: rgba(251,242,202,0.35);
     }
-    .page-breadcrumb a { color: rgba(245,245,240,0.45); transition: color 0.2s ease; }
+    .page-breadcrumb a { color: rgba(251,242,202,0.45); transition: color 0.2s ease; }
     .page-breadcrumb a:hover { color: var(--teal); }
-    .page-breadcrumb-sep { color: rgba(245,245,240,0.2); }
+    .page-breadcrumb-sep { color: rgba(251,242,202,0.2); }
 
     /* ── Gear Section ────────────────────────────── */
     .gear {
-      background: var(--ice);
+      background: var(--paper);
       padding: 5.5rem 0;
     }
     .gear-header {
@@ -317,7 +320,7 @@ const gearSkiPants    = `${base}/ski-pants.jpg`;
       background: #fff;
       border-radius: 1.125rem;
       padding: 1.75rem 1.5rem;
-      box-shadow: 0 2px 12px rgba(13,27,42,0.06), 0 1px 3px rgba(13,27,42,0.04);
+      box-shadow: 0 2px 12px rgba(31,54,58,0.06), 0 1px 3px rgba(31,54,58,0.04);
       display: flex;
       flex-direction: column;
     }
@@ -325,7 +328,7 @@ const gearSkiPants    = `${base}/ski-pants.jpg`;
       width: 2.5rem;
       height: 2.5rem;
       border-radius: 0.625rem;
-      background: rgba(78,205,196,0.12);
+      background: rgba(0,178,162,0.12);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -361,13 +364,13 @@ const gearSkiPants    = `${base}/ski-pants.jpg`;
       display: flex;
       align-items: flex-start;
       gap: 1.25rem;
-      box-shadow: 0 4px 20px rgba(13,27,42,0.2);
+      box-shadow: 0 4px 20px rgba(31,54,58,0.2);
     }
     .gear-winter-icon {
       width: 2.5rem;
       height: 2.5rem;
       border-radius: 0.625rem;
-      background: rgba(244,162,97,0.15);
+      background: rgba(251,176,60,0.15);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -384,7 +387,7 @@ const gearSkiPants    = `${base}/ski-pants.jpg`;
     }
     .gear-winter-desc {
       font-size: 0.875rem;
-      color: rgba(245,245,240,0.62);
+      color: rgba(251,242,202,0.62);
       line-height: 1.7;
     }
     .gear-winter-desc strong { color: var(--amber); font-weight: 600; }
@@ -399,9 +402,9 @@ const gearSkiPants    = `${base}/ski-pants.jpg`;
       line-height: 1.55;
       margin-bottom: 2.25rem;
       padding: 0.75rem 1rem;
-      background: rgba(13,27,42,0.04);
+      background: rgba(31,54,58,0.04);
       border-radius: 0.625rem;
-      border: 1px solid rgba(13,27,42,0.07);
+      border: 1px solid rgba(31,54,58,0.07);
       max-width: fit-content;
     }
     .affiliate-disclosure svg { flex-shrink: 0; color: rgba(26,26,46,0.35); }
@@ -411,7 +414,7 @@ const gearSkiPants    = `${base}/ski-pants.jpg`;
       background: #fff;
       border-radius: 1.125rem;
       padding: 0;
-      box-shadow: 0 2px 12px rgba(13,27,42,0.06), 0 1px 3px rgba(13,27,42,0.04);
+      box-shadow: 0 2px 12px rgba(31,54,58,0.06), 0 1px 3px rgba(31,54,58,0.04);
       display: flex;
       flex-direction: column;
       overflow: hidden;
@@ -419,7 +422,7 @@ const gearSkiPants    = `${base}/ski-pants.jpg`;
     }
     .gear-card:hover {
       transform: translateY(-4px);
-      box-shadow: 0 12px 36px rgba(13,27,42,0.12), 0 2px 6px rgba(13,27,42,0.06);
+      box-shadow: 0 12px 36px rgba(31,54,58,0.12), 0 2px 6px rgba(31,54,58,0.06);
     }
     .gear-card-img-wrap {
       background: #f8f8f8;
@@ -427,7 +430,7 @@ const gearSkiPants    = `${base}/ski-pants.jpg`;
       align-items: center;
       justify-content: center;
       padding: 1.5rem 1.25rem 1rem;
-      border-bottom: 1px solid rgba(13,27,42,0.05);
+      border-bottom: 1px solid rgba(31,54,58,0.05);
       min-height: 11rem;
     }
     .gear-card-img-wrap img {
@@ -470,13 +473,13 @@ const gearSkiPants    = `${base}/ski-pants.jpg`;
       background: #fff;
       border-radius: 1.125rem;
       padding: 0;
-      box-shadow: 0 2px 12px rgba(13,27,42,0.06), 0 1px 3px rgba(13,27,42,0.04);
+      box-shadow: 0 2px 12px rgba(31,54,58,0.06), 0 1px 3px rgba(31,54,58,0.04);
       overflow: hidden;
       grid-column: 1 / -1;
     }
     .gear-shell-header {
       padding: 1.375rem 1.5rem 0.875rem;
-      border-bottom: 1px solid rgba(13,27,42,0.06);
+      border-bottom: 1px solid rgba(31,54,58,0.06);
     }
     .gear-shell-desc {
       font-size: 0.875rem;
@@ -499,12 +502,12 @@ const gearSkiPants    = `${base}/ski-pants.jpg`;
       align-items: flex-start;
     }
     .gear-shell-option:first-child {
-      border-bottom: 1px solid rgba(13,27,42,0.06);
+      border-bottom: 1px solid rgba(31,54,58,0.06);
     }
     @media (min-width: 640px) {
       .gear-shell-option:first-child {
         border-bottom: none;
-        border-right: 1px solid rgba(13,27,42,0.06);
+        border-right: 1px solid rgba(31,54,58,0.06);
       }
     }
     .gear-shell-option-img {
@@ -533,8 +536,8 @@ const gearSkiPants    = `${base}/ski-pants.jpg`;
       border-radius: 9999px;
       margin-bottom: 0.625rem;
     }
-    .badge-recommended { background: rgba(78,205,196,0.14); color: #2a9d95; }
-    .badge-budget      { background: rgba(244,162,97,0.14); color: #c4712a; }
+    .badge-recommended { background: rgba(0,178,162,0.14); color: #2a9d95; }
+    .badge-budget      { background: rgba(251,176,60,0.14); color: #c4712a; }
     .gear-shell-option-name {
       font-family: var(--r-serif);
       font-size: 0.9375rem;
@@ -555,7 +558,7 @@ const gearSkiPants    = `${base}/ski-pants.jpg`;
     .expect-glow {
       position: absolute;
       inset: 0;
-      background: radial-gradient(ellipse at 75% 30%, rgba(78,205,196,0.06) 0%, transparent 55%);
+      background: radial-gradient(ellipse at 75% 30%, rgba(0,178,162,0.06) 0%, transparent 55%);
       pointer-events: none;
     }
     .expect-inner {
@@ -573,14 +576,14 @@ const gearSkiPants    = `${base}/ski-pants.jpg`;
     .expect-header .h2 { color: var(--ice); margin-bottom: 1.25rem; }
     .expect-header p {
       font-size: 0.9375rem;
-      color: rgba(245,245,240,0.6);
+      color: rgba(251,242,202,0.6);
       line-height: 1.78;
     }
     .expect-pull {
       margin-top: 1.875rem;
       padding: 1.375rem 1.5rem;
       border-left: 3px solid var(--amber);
-      background: rgba(244,162,97,0.07);
+      background: rgba(251,176,60,0.07);
       border-radius: 0 0.75rem 0.75rem 0;
     }
     .expect-pull p {
@@ -609,7 +612,7 @@ const gearSkiPants    = `${base}/ski-pants.jpg`;
       width: 2rem;
       height: 2rem;
       border-radius: 0.5rem;
-      background: rgba(78,205,196,0.1);
+      background: rgba(0,178,162,0.1);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -627,13 +630,13 @@ const gearSkiPants    = `${base}/ski-pants.jpg`;
     }
     .expect-item-desc {
       font-size: 0.8375rem;
-      color: rgba(245,245,240,0.55);
+      color: rgba(251,242,202,0.55);
       line-height: 1.65;
     }
 
     /* ── Safety Section ──────────────────────────── */
     .safety {
-      background: var(--ice);
+      background: var(--paper);
       padding: 5.5rem 0;
     }
     .safety-header {
@@ -652,13 +655,13 @@ const gearSkiPants    = `${base}/ski-pants.jpg`;
       border-radius: 1.125rem;
       padding: 1.625rem 1.5rem;
       background: #fff;
-      box-shadow: 0 2px 12px rgba(13,27,42,0.06), 0 1px 3px rgba(13,27,42,0.04);
+      box-shadow: 0 2px 12px rgba(31,54,58,0.06), 0 1px 3px rgba(31,54,58,0.04);
     }
     .safety-card-num {
       font-family: var(--r-serif);
       font-size: 2rem;
       font-weight: 700;
-      color: rgba(78,205,196,0.2);
+      color: rgba(0,178,162,0.2);
       line-height: 1;
       margin-bottom: 0.75rem;
       letter-spacing: -0.04em;
@@ -695,7 +698,7 @@ const gearSkiPants    = `${base}/ski-pants.jpg`;
     .checklist-header .h2 { color: var(--ice); margin-bottom: 1.25rem; }
     .checklist-header p {
       font-size: 0.9375rem;
-      color: rgba(245,245,240,0.58);
+      color: rgba(251,242,202,0.58);
       line-height: 1.78;
     }
     .checklist {
@@ -716,8 +719,8 @@ const gearSkiPants    = `${base}/ski-pants.jpg`;
       width: 1.5rem;
       height: 1.5rem;
       border-radius: 50%;
-      background: rgba(78,205,196,0.15);
-      border: 1.5px solid rgba(78,205,196,0.35);
+      background: rgba(0,178,162,0.15);
+      border: 1.5px solid rgba(0,178,162,0.35);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -727,7 +730,7 @@ const gearSkiPants    = `${base}/ski-pants.jpg`;
     .checklist-check svg { color: var(--teal); }
     .checklist-text {
       font-size: 0.9rem;
-      color: rgba(245,245,240,0.75);
+      color: rgba(251,242,202,0.75);
       line-height: 1.6;
     }
     .checklist-text strong {
@@ -752,7 +755,7 @@ const gearSkiPants    = `${base}/ski-pants.jpg`;
       transform: translate(-50%, -50%);
       width: 60%;
       height: 80%;
-      background: radial-gradient(ellipse, rgba(78,205,196,0.08) 0%, transparent 65%);
+      background: radial-gradient(ellipse, rgba(0,178,162,0.08) 0%, transparent 65%);
       pointer-events: none;
     }
     .cta-inner {
@@ -774,7 +777,7 @@ const gearSkiPants    = `${base}/ski-pants.jpg`;
     }
     .cta-sub {
       font-size: 1rem;
-      color: rgba(245,245,240,0.6);
+      color: rgba(251,242,202,0.6);
       line-height: 1.75;
       max-width: 42ch;
       margin: 0 auto 2.25rem;
@@ -814,7 +817,7 @@ const gearSkiPants    = `${base}/ski-pants.jpg`;
       font-family: var(--r-serif);
       font-size: 0.9375rem;
       font-weight: 600;
-      color: rgba(245,245,240,0.6);
+      color: rgba(251,242,202,0.6);
       letter-spacing: -0.01em;
     }
     .footer-nav {
@@ -824,14 +827,14 @@ const gearSkiPants    = `${base}/ski-pants.jpg`;
     }
     .footer-link {
       font-size: 0.8125rem;
-      color: rgba(245,245,240,0.38);
+      color: rgba(251,242,202,0.38);
       transition: color 0.2s ease;
     }
-    .footer-link:hover { color: rgba(245,245,240,0.7); }
-    .footer-link.active { color: rgba(245,245,240,0.6); }
+    .footer-link:hover { color: rgba(251,242,202,0.7); }
+    .footer-link.active { color: rgba(251,242,202,0.6); }
     .footer-copy {
       font-size: 0.75rem;
-      color: rgba(245,245,240,0.28);
+      color: rgba(251,242,202,0.28);
     }
 
     /* ── Divider ─────────────────────────────────── */
@@ -843,7 +846,29 @@ const gearSkiPants    = `${base}/ski-pants.jpg`;
       border: none;
       margin: 0;
     }
-    :root { --navy-d: #081320; }
+    :root { --navy-d: #1F363A; }
+    /* ── Brand palette (Element Agency 2026) · Option B ───────── */
+    .nav-link.active { color: var(--amber); }
+    .nav { background: rgba(41,69,74,0.95); }
+    .hero { background: var(--navy-d); }
+    .hero-overlay-1 { background: linear-gradient(to top, rgba(31,54,58,0.97) 0%, rgba(31,54,58,0.8) 22%, rgba(31,54,58,0.2) 52%, rgba(31,54,58,0.03) 100%); }
+    .hero-overlay-2 { background: radial-gradient(ellipse at 55% 40%, rgba(0,178,162,0.07) 0%, transparent 55%); }
+    .hero-headline em { color: var(--amber); }
+    .label-teal, .exp-caption-label, .tour-photo-card-caption-label, .hero-trust-item svg { color: var(--green); }
+    .hero-location-dot { background: var(--green); }
+    .trust .label-teal, .reviews .label-teal { color: var(--navy); }
+    .btn-teal { background: var(--amber); color: var(--navy); }
+    .btn-teal:hover { box-shadow: 0 8px 28px rgba(251,176,60,0.35); }
+    .btn-ghost-light { border-color: rgba(251,242,202,0.4); }
+    .btn:focus-visible, .nav-link:focus-visible { outline-color: var(--amber); }
+    .nav-link:hover { color: var(--amber); }
+    .tour-book-link, .museum-link, .winter-note a, .tour-card a:not(.btn) { color: var(--navy); }
+    .experience .museum-link { color: var(--green); }
+    .trust-icon { background: rgba(0,178,162,0.12); }
+    .trust-icon svg, .winter-note svg { color: var(--navy); }
+    .booking-glow { background: radial-gradient(ellipse, rgba(0,178,162,0.12) 0%, transparent 65%); }
+    .nav-brand img { height: 2.75rem; width: auto; aspect-ratio: 458 / 459; }
+    .footer-brand img { height: 5.5rem; width: auto; aspect-ratio: 436 / 485; opacity: 0.92; }
   </style>
 </head>
 <body>
@@ -1098,7 +1123,7 @@ const gearSkiPants    = `${base}/ski-pants.jpg`;
           <div class="expect-pull">
             <p>"Every season here is different. I've been out in every kind of weather this place has. My job is to help you experience it safely — and honestly, the days that feel the most alive are the ones where you're right in it."</p>
           </div>
-          <p style="margin-top: 1rem; font-size: 0.85rem; color: rgba(245,245,240,0.4); font-style: italic;">— Robin Mongoyak, Kiita Tours guide</p>
+          <p style="margin-top: 1rem; font-size: 0.85rem; color: rgba(251,242,202,0.4); font-style: italic;">— Robin Mongoyak, Kiita Tours guide</p>
         </div>
 
         <div class="expect-list">
@@ -1280,20 +1305,20 @@ const gearSkiPants    = `${base}/ski-pants.jpg`;
   </section>
 
   <!-- ══════════════════════ BROWSE TOURS ══════════════════════ -->
-  <section style="background: var(--ice); padding: 4.5rem 0;">
+  <section style="background: var(--paper); padding: 4.5rem 0;">
     <div class="wrap">
       <p class="label label-teal" style="text-align:center; margin-bottom: 0.75rem;">Now That You're Prepared</p>
       <h2 style="font-family: var(--font-head); font-size: clamp(1.5rem,3vw,2rem); color: var(--navy); text-align:center; margin-bottom: 2.5rem; letter-spacing:-0.02em;">Choose Your Tour</h2>
       <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(280px,1fr)); gap: 1.5rem; max-width: 820px; margin: 0 auto;">
 
-        <a href="/tours/utqiagvik-cultural-city-tour" style="display:block; background:#fff; border-radius:1rem; padding:1.75rem 2rem; text-decoration:none; border:1.5px solid rgba(13,27,42,0.1); box-shadow:0 4px 20px rgba(0,0,0,0.08); transition: transform 0.25s ease, box-shadow 0.25s ease;" onmouseover="this.style.transform='translateY(-4px)';this.style.boxShadow='0 12px 36px rgba(0,0,0,0.14)'" onmouseout="this.style.transform='';this.style.boxShadow='0 4px 20px rgba(0,0,0,0.08)'">
+        <a href="/tours/utqiagvik-cultural-city-tour" style="display:block; background:#fff; border-radius:1rem; padding:1.75rem 2rem; text-decoration:none; border:1.5px solid rgba(31,54,58,0.1); box-shadow:0 4px 20px rgba(0,0,0,0.08); transition: transform 0.25s ease, box-shadow 0.25s ease;" onmouseover="this.style.transform='translateY(-4px)';this.style.boxShadow='0 12px 36px rgba(0,0,0,0.14)'" onmouseout="this.style.transform='';this.style.boxShadow='0 4px 20px rgba(0,0,0,0.08)'">
           <div style="font-family:var(--font-body); font-size:0.7rem; font-weight:700; letter-spacing:0.12em; text-transform:uppercase; color:var(--teal); margin-bottom:0.5rem;">Approx. 4 hours &nbsp;·&nbsp; From $150/person</div>
           <h3 style="font-family:var(--font-head); font-size:1.2rem; color:var(--navy); margin:0 0 0.6rem; letter-spacing:-0.02em;">Utqiaġvik Cultural &amp; Historical Experience</h3>
           <p style="font-family:var(--font-body); font-size:0.875rem; color:rgba(26,26,46,0.65); line-height:1.65; margin:0 0 1rem;">The Whalebone Arch, Iñupiat Heritage Center, community landmarks — and the stories behind them. Perfect introduction to Arctic life.</p>
           <span style="font-family:var(--font-body); font-size:0.8125rem; font-weight:600; color:var(--teal);">View Tour Details →</span>
         </a>
 
-        <a href="/tours/point-barrow-arctic-experience" style="display:block; background:#fff; border-radius:1rem; padding:1.75rem 2rem; text-decoration:none; border:1.5px solid rgba(13,27,42,0.1); box-shadow:0 4px 20px rgba(0,0,0,0.08); transition: transform 0.25s ease, box-shadow 0.25s ease;" onmouseover="this.style.transform='translateY(-4px)';this.style.boxShadow='0 12px 36px rgba(0,0,0,0.14)'" onmouseout="this.style.transform='';this.style.boxShadow='0 4px 20px rgba(0,0,0,0.08)'">
+        <a href="/tours/point-barrow-arctic-experience" style="display:block; background:#fff; border-radius:1rem; padding:1.75rem 2rem; text-decoration:none; border:1.5px solid rgba(31,54,58,0.1); box-shadow:0 4px 20px rgba(0,0,0,0.08); transition: transform 0.25s ease, box-shadow 0.25s ease;" onmouseover="this.style.transform='translateY(-4px)';this.style.boxShadow='0 12px 36px rgba(0,0,0,0.14)'" onmouseout="this.style.transform='';this.style.boxShadow='0 4px 20px rgba(0,0,0,0.08)'">
           <div style="font-family:var(--font-body); font-size:0.7rem; font-weight:700; letter-spacing:0.12em; text-transform:uppercase; color:var(--teal); margin-bottom:0.5rem;">2.5 – 3 hours &nbsp;·&nbsp; $250 per person</div>
           <h3 style="font-family:var(--font-head); font-size:1.2rem; color:var(--navy); margin:0 0 0.6rem; letter-spacing:-0.02em;">Point Barrow Arctic Experience</h3>
           <p style="font-family:var(--font-body); font-size:0.875rem; color:rgba(26,26,46,0.65); line-height:1.65; margin:0 0 1rem;">Stand at the northernmost point in the United States. See Arctic Ocean sea ice, wildlife, and geography that few ever experience firsthand.</p>
@@ -1339,7 +1364,7 @@ const gearSkiPants    = `${base}/ski-pants.jpg`;
   <footer class="footer" role="contentinfo">
     <div class="wrap footer-inner">
       <a href="/" class="footer-brand" aria-label="Kiita Tours — Home">
-        <img src={logo} alt="" aria-hidden="true" />
+        <img src={footerLogo} alt="" aria-hidden="true" />
         <span class="footer-brand-name">Kiita Tours LLC</span>
       </a>
       <nav class="footer-nav" aria-label="Footer navigation">

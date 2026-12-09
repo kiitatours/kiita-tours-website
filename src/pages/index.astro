@@ -1,6 +1,7 @@
 ---
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
-const logo         = `${base}/Kiita-Tours-Logo.png`;
+const logo         = `${base}/branding/kiita-tours-icon-dark.svg`;
+const footerLogo   = `${base}/branding/kiita-tours-logo-dark.svg`;
 const heroImg      = `${base}/whalebone-arch-sunset.jpg`;
 const robinImg     = `${base}/robin-8021.jpg`;
 const arcticImg    = `${base}/arctic-ocean-gravel-pits.JPG`;
@@ -32,9 +33,9 @@ const winterSledClose   = `${base}/2-passengers-sled-close-up-point-barrow.jpeg`
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
   <!-- Favicon — using logo PNG (1254×1254), Google requires ≥48px square -->
-  <link rel="icon"             type="image/png" href={`${base}/Kiita-Tours-Logo.png`} />
-  <link rel="shortcut icon"    type="image/png" href={`${base}/Kiita-Tours-Logo.png`} />
-  <link rel="apple-touch-icon"                  href={`${base}/Kiita-Tours-Logo.png`} />
+  <link rel="icon"             href={`${base}/branding/kiita-tours-favicon.ico`} sizes="16x16 32x32 48x48" />
+  <link rel="icon"             type="image/png" sizes="192x192" href={`${base}/branding/kiita-tours-favicon-192.png`} />
+  <link rel="apple-touch-icon" href={`${base}/branding/kiita-tours-apple-touch-icon.png`} />
 
   <!-- Primary SEO -->
   <title>Kiita Tours | Arctic Tours in Utqiaġvik (Barrow), Alaska — Iñupiat Local Guide</title>
@@ -48,17 +49,17 @@ const winterSledClose   = `${base}/2-passengers-sled-close-up-point-barrow.jpeg`
   <meta property="og:locale"      content="en_US" />
   <meta property="og:title"       content="Kiita Tours | Arctic Tours in Utqiaġvik (Barrow), Alaska" />
   <meta property="og:description" content="Authentic small-group Arctic tours led by Robin Mongoyak, a lifelong Iñupiat guide born and raised in Utqiaġvik, Alaska. Visit Point Barrow, the Whalebone Arch, and learn about Iñupiat culture firsthand." />
-  <meta property="og:image"       content="https://kiitatours.com/whalebone-arch-sunset.jpg" />
-  <meta property="og:image:alt"   content="Whalebone Arch at sunset in Utqiaġvik, Alaska — a cultural landmark on Kiita Tours" />
-  <meta property="og:image:width"  content="2048" />
-  <meta property="og:image:height" content="1530" />
+  <meta property="og:image"       content="https://kiitatours.com/branding/kiita-tours-social-sharing.jpg" />
+  <meta property="og:image:alt"   content="Kiita Tours logo beside the Whalebone Arch at sunset in Utqiaġvik, Alaska — Experience the Arctic with those who live it." />
+  <meta property="og:image:width"  content="1200" />
+  <meta property="og:image:height" content="630" />
 
   <!-- Twitter / X Card -->
   <meta name="twitter:card"        content="summary_large_image" />
   <meta name="twitter:title"       content="Kiita Tours | Arctic Tours in Utqiaġvik (Barrow), Alaska" />
   <meta name="twitter:description" content="Small-group Arctic cultural tours led by Robin Mongoyak, an Iñupiat guide in Utqiaġvik, Alaska. Visit Point Barrow and experience the Far North." />
-  <meta name="twitter:image"       content="https://kiitatours.com/whalebone-arch-sunset.jpg" />
-  <meta name="twitter:image:alt"   content="Whalebone Arch at sunset in Utqiaġvik, Alaska" />
+  <meta name="twitter:image"       content="https://kiitatours.com/branding/kiita-tours-social-sharing.jpg" />
+  <meta name="twitter:image:alt"   content="Kiita Tours logo beside the Whalebone Arch at sunset in Utqiaġvik, Alaska" />
 
   <!-- JSON-LD Structured Data: Local Tour Operator -->
   <script type="application/ld+json">
@@ -129,11 +130,13 @@ const winterSledClose   = `${base}/2-passengers-sled-close-up-point-barrow.jpeg`
 
     /* ── Tokens ─────────────────────────────────── */
     :root {
-      --navy:   #0d1b2a;
-      --navy-d: #081320;
-      --teal:   #4ecdc4;
-      --amber:  #f4a261;
-      --ice:    #f5f5f0;
+      --navy:   #29454A;
+      --navy-d: #1F363A;
+      --teal:   #00B2A2;
+      --amber:  #FBB03C;
+      --green:  #B1D789;
+      --ice:    #FBF2CA;
+      --paper:  #FBF8EE;
       --ink:    #1a1a2e;
       --r-serif: 'Lora', Georgia, serif;
       --r-sans:  'Inter', system-ui, sans-serif;
@@ -143,7 +146,7 @@ const winterSledClose   = `${base}/2-passengers-sled-close-up-point-barrow.jpeg`
     /* ── Base ───────────────────────────────────── */
     body {
       font-family: var(--r-sans);
-      background: var(--ice);
+      background: var(--paper);
       color: var(--ink);
       line-height: 1;
     }
@@ -177,7 +180,7 @@ const winterSledClose   = `${base}/2-passengers-sled-close-up-point-barrow.jpeg`
     }
     .label-teal  { color: var(--teal); }
     .label-amber { color: var(--amber); }
-    .label-muted { color: rgba(245,245,240,0.5); }
+    .label-muted { color: rgba(251,242,202,0.5); }
     .label-ink   { color: rgba(26,26,46,0.45); }
 
     /* ── Headings ───────────────────────────────── */
@@ -222,16 +225,16 @@ const winterSledClose   = `${base}/2-passengers-sled-close-up-point-barrow.jpeg`
       font-size: 0.9375rem;
       padding: 0.9375rem 1.875rem;
     }
-    .btn-teal:hover { opacity: 0.92; box-shadow: 0 8px 28px rgba(78,205,196,0.35); }
+    .btn-teal:hover { opacity: 0.92; box-shadow: 0 8px 28px rgba(0,178,162,0.35); }
 
     .btn-ghost-light {
       background: transparent;
       color: var(--ice);
       font-size: 0.9375rem;
       padding: 0.9375rem 1.875rem;
-      border: 1.5px solid rgba(245,245,240,0.28);
+      border: 1.5px solid rgba(251,242,202,0.28);
     }
-    .btn-ghost-light:hover { border-color: rgba(245,245,240,0.65); }
+    .btn-ghost-light:hover { border-color: rgba(251,242,202,0.65); }
 
     .btn-dark {
       background: var(--navy);
@@ -242,20 +245,20 @@ const winterSledClose   = `${base}/2-passengers-sled-close-up-point-barrow.jpeg`
     .btn-dark:hover { opacity: 0.8; }
 
     .btn-dark-sm {
-      background: rgba(13,27,42,0.08);
+      background: rgba(31,54,58,0.08);
       color: var(--ink);
       font-size: 0.8125rem;
       padding: 0.6875rem 1.25rem;
-      border: 1.5px solid rgba(13,27,42,0.14);
+      border: 1.5px solid rgba(31,54,58,0.14);
     }
-    .btn-dark-sm:hover { background: rgba(13,27,42,0.14); }
+    .btn-dark-sm:hover { background: rgba(31,54,58,0.14); }
 
     /* ── Nav ─────────────────────────────────────── */
     .nav {
       position: sticky;
       top: 0;
       z-index: 100;
-      background: rgba(13,27,42,0.92);
+      background: rgba(31,54,58,0.92);
       backdrop-filter: blur(14px);
       -webkit-backdrop-filter: blur(14px);
       border-bottom: 1px solid rgba(255,255,255,0.06);
@@ -293,7 +296,7 @@ const winterSledClose   = `${base}/2-passengers-sled-close-up-point-barrow.jpeg`
     .nav-link {
       font-size: 0.875rem;
       font-weight: 500;
-      color: rgba(245,245,240,0.65);
+      color: rgba(251,242,202,0.65);
       transition: color 0.2s ease;
     }
     .nav-link:hover { color: var(--teal); }
@@ -325,16 +328,16 @@ const winterSledClose   = `${base}/2-passengers-sled-close-up-point-barrow.jpeg`
       position: absolute;
       inset: 0;
       background: linear-gradient(to top,
-        rgba(13,27,42,0.97) 0%,
-        rgba(13,27,42,0.82) 22%,
-        rgba(13,27,42,0.22) 52%,
-        rgba(13,27,42,0.04) 100%
+        rgba(31,54,58,0.97) 0%,
+        rgba(31,54,58,0.82) 22%,
+        rgba(31,54,58,0.22) 52%,
+        rgba(31,54,58,0.04) 100%
       );
     }
     .hero-overlay-2 {
       position: absolute;
       inset: 0;
-      background: radial-gradient(ellipse at 55% 40%, rgba(78,205,196,0.05) 0%, transparent 55%);
+      background: radial-gradient(ellipse at 55% 40%, rgba(0,178,162,0.05) 0%, transparent 55%);
     }
     .hero-content {
       position: relative;
@@ -360,7 +363,7 @@ const winterSledClose   = `${base}/2-passengers-sled-close-up-point-barrow.jpeg`
     .hero-kiita {
       font-family: var(--font-body);
       font-size: 0.8125rem;
-      color: rgba(245,245,240,0.45);
+      color: rgba(251,242,202,0.45);
       letter-spacing: 0.01em;
       line-height: 1.5;
       margin-bottom: 1.375rem;
@@ -368,7 +371,7 @@ const winterSledClose   = `${base}/2-passengers-sled-close-up-point-barrow.jpeg`
     .hero-kiita em {
       font-family: var(--font-head);
       font-style: italic;
-      color: rgba(245,245,240,0.65);
+      color: rgba(251,242,202,0.65);
       font-size: 0.875rem;
     }
     .hero-headline {
@@ -382,7 +385,7 @@ const winterSledClose   = `${base}/2-passengers-sled-close-up-point-barrow.jpeg`
     }
     .hero-sub {
       font-size: clamp(1rem, 2vw, 1.125rem);
-      color: rgba(245,245,240,0.72);
+      color: rgba(251,242,202,0.72);
       line-height: 1.72;
       max-width: 38ch;
       margin-bottom: 2.5rem;
@@ -394,8 +397,8 @@ const winterSledClose   = `${base}/2-passengers-sled-close-up-point-barrow.jpeg`
       align-items: center;
     }
     @keyframes cta-pulse {
-      0%, 100% { box-shadow: 0 0 0 0 rgba(78,205,196,0.5); }
-      60%       { box-shadow: 0 0 0 12px rgba(78,205,196,0); }
+      0%, 100% { box-shadow: 0 0 0 0 rgba(251,176,60,0.5); }
+      60%       { box-shadow: 0 0 0 12px rgba(251,176,60,0); }
     }
     .btn-cta-primary {
       animation: cta-pulse 2.8s ease-out infinite;
@@ -414,14 +417,14 @@ const winterSledClose   = `${base}/2-passengers-sled-close-up-point-barrow.jpeg`
       align-items: center;
       gap: 0.35rem;
       font-size: 0.8rem;
-      color: rgba(245,245,240,0.5);
+      color: rgba(251,242,202,0.5);
       font-weight: 400;
     }
     .hero-trust-item svg { color: var(--teal); flex-shrink: 0; }
     .hero-trust-divider {
       width: 1px;
       height: 0.75rem;
-      background: rgba(245,245,240,0.2);
+      background: rgba(251,242,202,0.2);
     }
     .hero-scroll {
       position: absolute;
@@ -432,14 +435,14 @@ const winterSledClose   = `${base}/2-passengers-sled-close-up-point-barrow.jpeg`
       font-weight: 600;
       text-transform: uppercase;
       letter-spacing: 0.14em;
-      color: rgba(245,245,240,0.35);
+      color: rgba(251,242,202,0.35);
       writing-mode: vertical-rl;
       text-orientation: mixed;
     }
 
     /* ── Trust ───────────────────────────────────── */
     .trust {
-      background: var(--ice);
+      background: var(--paper);
       padding: 5.5rem 0;
     }
     .trust-header {
@@ -455,13 +458,13 @@ const winterSledClose   = `${base}/2-passengers-sled-close-up-point-barrow.jpeg`
       background: #fff;
       border-radius: 1.125rem;
       padding: 1.75rem 1.5rem;
-      box-shadow: 0 2px 12px rgba(13,27,42,0.06), 0 1px 3px rgba(13,27,42,0.04);
+      box-shadow: 0 2px 12px rgba(31,54,58,0.06), 0 1px 3px rgba(31,54,58,0.04);
     }
     .trust-icon {
       width: 2.5rem;
       height: 2.5rem;
       border-radius: 0.625rem;
-      background: rgba(78,205,196,0.12);
+      background: rgba(0,178,162,0.12);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -492,7 +495,7 @@ const winterSledClose   = `${base}/2-passengers-sled-close-up-point-barrow.jpeg`
     .tours-bg-accent {
       position: absolute;
       inset: 0;
-      background: radial-gradient(ellipse at 80% 20%, rgba(78,205,196,0.05) 0%, transparent 50%);
+      background: radial-gradient(ellipse at 80% 20%, rgba(0,178,162,0.05) 0%, transparent 50%);
       pointer-events: none;
     }
     .tours-header {
@@ -503,7 +506,7 @@ const winterSledClose   = `${base}/2-passengers-sled-close-up-point-barrow.jpeg`
     .tours-header p {
       margin-top: 0.875rem;
       font-size: 1rem;
-      color: rgba(245,245,240,0.58);
+      color: rgba(251,242,202,0.58);
       line-height: 1.7;
       max-width: 44ch;
     }
@@ -548,8 +551,8 @@ const winterSledClose   = `${base}/2-passengers-sled-close-up-point-barrow.jpeg`
       margin-bottom: 0.875rem;
       width: fit-content;
     }
-    .tag-group   { background: rgba(78,205,196,0.12);  color: #2a9d95; }
-    .tag-private { background: rgba(244,162,97,0.14); color: #c4712a; }
+    .tag-group   { background: rgba(0,178,162,0.12);  color: #2a9d95; }
+    .tag-private { background: rgba(251,176,60,0.14); color: #c4712a; }
 
     .tour-name {
       font-size: 1.0625rem;
@@ -567,7 +570,7 @@ const winterSledClose   = `${base}/2-passengers-sled-close-up-point-barrow.jpeg`
       gap: 0.5rem;
       margin-bottom: 1rem;
       padding-bottom: 1rem;
-      border-bottom: 1px solid rgba(13,27,42,0.08);
+      border-bottom: 1px solid rgba(31,54,58,0.08);
     }
     .tour-duration {
       font-size: 0.8rem;
@@ -605,7 +608,7 @@ const winterSledClose   = `${base}/2-passengers-sled-close-up-point-barrow.jpeg`
       display: flex;
       align-items: flex-start;
       gap: 0.5rem;
-      background: rgba(13,27,42,0.045);
+      background: rgba(31,54,58,0.045);
       border-left: 3px solid var(--teal);
       border-radius: 0.5rem;
       padding: 0.75rem 0.875rem;
@@ -644,7 +647,7 @@ const winterSledClose   = `${base}/2-passengers-sled-close-up-point-barrow.jpeg`
 
     /* ── Guide ───────────────────────────────────── */
     .guide {
-      background: var(--ice);
+      background: var(--paper);
       padding: 6rem 0;
     }
     .guide-grid {
@@ -660,8 +663,8 @@ const winterSledClose   = `${base}/2-passengers-sled-close-up-point-barrow.jpeg`
       border-radius: 1.5rem;
       overflow: hidden;
       box-shadow:
-        0 24px 64px rgba(13,27,42,0.16),
-        0 4px 16px rgba(13,27,42,0.1);
+        0 24px 64px rgba(31,54,58,0.16),
+        0 4px 16px rgba(31,54,58,0.1);
       aspect-ratio: 3/4;
     }
     .guide-photo-frame img {
@@ -678,7 +681,7 @@ const winterSledClose   = `${base}/2-passengers-sled-close-up-point-barrow.jpeg`
       color: var(--ice);
       border-radius: 0.875rem;
       padding: 1rem 1.25rem;
-      box-shadow: 0 8px 24px rgba(13,27,42,0.25);
+      box-shadow: 0 8px 24px rgba(31,54,58,0.25);
     }
     .guide-credential-line1 {
       font-family: var(--r-serif);
@@ -689,7 +692,7 @@ const winterSledClose   = `${base}/2-passengers-sled-close-up-point-barrow.jpeg`
     }
     .guide-credential-line2 {
       font-size: 0.725rem;
-      color: rgba(245,245,240,0.55);
+      color: rgba(251,242,202,0.55);
       line-height: 1.5;
     }
     .guide-content { padding-bottom: 1rem; }
@@ -713,7 +716,7 @@ const winterSledClose   = `${base}/2-passengers-sled-close-up-point-barrow.jpeg`
       margin: 1.75rem 0;
       padding: 1.375rem 1.5rem;
       border-left: 3px solid var(--amber);
-      background: rgba(244,162,97,0.07);
+      background: rgba(251,176,60,0.07);
       border-radius: 0 0.75rem 0.75rem 0;
     }
     .guide-pull p {
@@ -766,7 +769,7 @@ const winterSledClose   = `${base}/2-passengers-sled-close-up-point-barrow.jpeg`
     .exp-overlay {
       position: absolute;
       inset: 0;
-      background: linear-gradient(to top, rgba(8,19,32,0.8) 0%, rgba(8,19,32,0.15) 55%, transparent 100%);
+      background: linear-gradient(to top, rgba(31,54,58,0.8) 0%, rgba(31,54,58,0.15) 55%, transparent 100%);
     }
     .exp-caption {
       position: absolute;
@@ -815,7 +818,7 @@ const winterSledClose   = `${base}/2-passengers-sled-close-up-point-barrow.jpeg`
     .museum-img-overlay {
       position: absolute;
       inset: 0;
-      background: linear-gradient(to top, rgba(8,19,32,0.6) 0%, transparent 60%);
+      background: linear-gradient(to top, rgba(31,54,58,0.6) 0%, transparent 60%);
     }
     .museum-text {
       background: rgba(255,255,255,0.04);
@@ -829,7 +832,7 @@ const winterSledClose   = `${base}/2-passengers-sled-close-up-point-barrow.jpeg`
     .museum-text .exp-caption-title { font-size: 1.375rem; margin-bottom: 1rem; }
     .museum-desc {
       font-size: 0.9rem;
-      color: rgba(245,245,240,0.68);
+      color: rgba(251,242,202,0.68);
       line-height: 1.75;
       margin-bottom: 1.25rem;
     }
@@ -865,7 +868,7 @@ const winterSledClose   = `${base}/2-passengers-sled-close-up-point-barrow.jpeg`
       transform: translate(-50%, -50%);
       width: 60%;
       height: 80%;
-      background: radial-gradient(ellipse, rgba(78,205,196,0.08) 0%, transparent 65%);
+      background: radial-gradient(ellipse, rgba(0,178,162,0.08) 0%, transparent 65%);
       pointer-events: none;
     }
     .booking-inner {
@@ -887,7 +890,7 @@ const winterSledClose   = `${base}/2-passengers-sled-close-up-point-barrow.jpeg`
     }
     .booking-sub {
       font-size: 1rem;
-      color: rgba(245,245,240,0.62);
+      color: rgba(251,242,202,0.62);
       line-height: 1.75;
       max-width: 40ch;
       margin: 0 auto 2.5rem;
@@ -904,7 +907,7 @@ const winterSledClose   = `${base}/2-passengers-sled-close-up-point-barrow.jpeg`
     .booking-contact-label {
       font-size: 0.75rem;
       font-weight: 500;
-      color: rgba(245,245,240,0.45);
+      color: rgba(251,242,202,0.45);
       margin-bottom: 0.5rem;
     }
     .booking-contact-value {
@@ -916,7 +919,7 @@ const winterSledClose   = `${base}/2-passengers-sled-close-up-point-barrow.jpeg`
     }
     .booking-contact-note {
       font-size: 0.8rem;
-      color: rgba(245,245,240,0.35);
+      color: rgba(251,242,202,0.35);
       line-height: 1.55;
     }
 
@@ -948,7 +951,7 @@ const winterSledClose   = `${base}/2-passengers-sled-close-up-point-barrow.jpeg`
       font-family: var(--r-serif);
       font-size: 0.9375rem;
       font-weight: 600;
-      color: rgba(245,245,240,0.6);
+      color: rgba(251,242,202,0.6);
       letter-spacing: -0.01em;
     }
     .footer-nav {
@@ -957,13 +960,13 @@ const winterSledClose   = `${base}/2-passengers-sled-close-up-point-barrow.jpeg`
     }
     .footer-link {
       font-size: 0.8125rem;
-      color: rgba(245,245,240,0.38);
+      color: rgba(251,242,202,0.38);
       transition: color 0.2s ease;
     }
-    .footer-link:hover { color: rgba(245,245,240,0.7); }
+    .footer-link:hover { color: rgba(251,242,202,0.7); }
     .footer-copy {
       font-size: 0.75rem;
-      color: rgba(245,245,240,0.28);
+      color: rgba(251,242,202,0.28);
     }
 
     /* ── Responsive ──────────────────────────────── */
@@ -1011,9 +1014,9 @@ const winterSledClose   = `${base}/2-passengers-sled-close-up-point-barrow.jpeg`
       background-image:
         repeating-linear-gradient(
           100deg,
-          #081320 0%, #081320 7%,
+          #1F363A 0%, #1F363A 7%,
           transparent 10%, transparent 12%,
-          #081320 16%
+          #1F363A 16%
         ),
         repeating-linear-gradient(
           100deg,
@@ -1042,9 +1045,9 @@ const winterSledClose   = `${base}/2-passengers-sled-close-up-point-barrow.jpeg`
       background-image:
         repeating-linear-gradient(
           100deg,
-          #081320 0%, #081320 7%,
+          #1F363A 0%, #1F363A 7%,
           transparent 10%, transparent 12%,
-          #081320 16%
+          #1F363A 16%
         ),
         repeating-linear-gradient(
           100deg,
@@ -1075,7 +1078,7 @@ const winterSledClose   = `${base}/2-passengers-sled-close-up-point-barrow.jpeg`
       .hero-overlay-2 {
         background:
           radial-gradient(ellipse at 75% 38%, rgba(245,193,74,0.13) 0%, transparent 52%),
-          radial-gradient(ellipse at 55% 40%, rgba(78,205,196,0.05) 0%, transparent 55%);
+          radial-gradient(ellipse at 55% 40%, rgba(0,178,162,0.05) 0%, transparent 55%);
       }
     }
 
@@ -1085,7 +1088,7 @@ const winterSledClose   = `${base}/2-passengers-sled-close-up-point-barrow.jpeg`
       background: #fff;
       border-radius: 1.25rem;
       padding: 2rem 2rem 1.75rem;
-      box-shadow: 0 2px 12px rgba(13,27,42,0.06), 0 1px 3px rgba(13,27,42,0.04);
+      box-shadow: 0 2px 12px rgba(31,54,58,0.06), 0 1px 3px rgba(31,54,58,0.04);
     }
     .practical-strip-label {
       font-size: 0.6875rem;
@@ -1128,7 +1131,7 @@ const winterSledClose   = `${base}/2-passengers-sled-close-up-point-barrow.jpeg`
       margin-top: 0.5rem;
     }
     .season-item {
-      background: rgba(78,205,196,0.07);
+      background: rgba(0,178,162,0.07);
       border-radius: 0.625rem;
       padding: 0.625rem 0.75rem;
     }
@@ -1170,8 +1173,8 @@ const winterSledClose   = `${base}/2-passengers-sled-close-up-point-barrow.jpeg`
       border-radius: 1rem;
     }
     .section-cta-row.on-light {
-      background: rgba(78,205,196,0.07);
-      border: 1px solid rgba(78,205,196,0.16);
+      background: rgba(0,178,162,0.07);
+      border: 1px solid rgba(0,178,162,0.16);
     }
     .section-cta-row.on-dark {
       background: rgba(255,255,255,0.04);
@@ -1183,7 +1186,7 @@ const winterSledClose   = `${base}/2-passengers-sled-close-up-point-barrow.jpeg`
       margin: 0;
     }
     .section-cta-row.on-light p { color: rgba(26,26,46,0.7); }
-    .section-cta-row.on-dark  p { color: rgba(245,245,240,0.6); }
+    .section-cta-row.on-dark  p { color: rgba(251,242,202,0.6); }
     .section-cta-row.on-light strong { color: var(--navy); }
     .section-cta-row.on-dark  strong { color: var(--ice); }
 
@@ -1195,7 +1198,7 @@ const winterSledClose   = `${base}/2-passengers-sled-close-up-point-barrow.jpeg`
       font-size: 0.6875rem;
       font-weight: 600;
       color: #c4712a;
-      background: rgba(244,162,97,0.12);
+      background: rgba(251,176,60,0.12);
       padding: 0.2rem 0.55rem;
       border-radius: 9999px;
       margin-left: 0.5rem;
@@ -1204,7 +1207,7 @@ const winterSledClose   = `${base}/2-passengers-sled-close-up-point-barrow.jpeg`
     .tour-urgency-dot {
       width: 5px;
       height: 5px;
-      background: #f4a261;
+      background: #FBB03C;
       border-radius: 50%;
       flex-shrink: 0;
       animation: pulse-dot 2s ease-in-out infinite;
@@ -1214,11 +1217,11 @@ const winterSledClose   = `${base}/2-passengers-sled-close-up-point-barrow.jpeg`
       50%       { opacity: 0.4; }
     }
     .tour-card.tour-featured {
-      border: 1.5px solid rgba(244,162,97,0.3);
+      border: 1.5px solid rgba(251,176,60,0.3);
       box-shadow:
         0 4px 24px rgba(0,0,0,0.2),
         0 1px 4px rgba(0,0,0,0.12),
-        inset 0 0 0 1px rgba(244,162,97,0.08);
+        inset 0 0 0 1px rgba(251,176,60,0.08);
     }
     .private-note {
       font-size: 0.8rem;
@@ -1272,7 +1275,7 @@ const winterSledClose   = `${base}/2-passengers-sled-close-up-point-barrow.jpeg`
     .tour-photo-card-overlay {
       position: absolute;
       inset: 0;
-      background: linear-gradient(to top, rgba(13,27,42,0.88) 0%, rgba(13,27,42,0.4) 40%, rgba(13,27,42,0.05) 70%, transparent 100%);
+      background: linear-gradient(to top, rgba(31,54,58,0.88) 0%, rgba(31,54,58,0.4) 40%, rgba(31,54,58,0.05) 70%, transparent 100%);
       pointer-events: none;
     }
     .tour-photo-card-caption {
@@ -1302,13 +1305,13 @@ const winterSledClose   = `${base}/2-passengers-sled-close-up-point-barrow.jpeg`
     .tour-photo-card-caption-body {
       font-family: var(--font-body);
       font-size: 0.8125rem;
-      color: rgba(245,245,240,0.68);
+      color: rgba(251,242,202,0.68);
       line-height: 1.6;
     }
     .on-the-tour-intro {
       font-family: var(--font-body);
       font-size: 1rem;
-      color: rgba(245,245,240,0.62);
+      color: rgba(251,242,202,0.62);
       line-height: 1.7;
       text-align: center;
       max-width: 52ch;
@@ -1351,13 +1354,13 @@ const winterSledClose   = `${base}/2-passengers-sled-close-up-point-barrow.jpeg`
     .tour-video-card-caption-body {
       font-family: var(--font-body);
       font-size: 0.8125rem;
-      color: rgba(245,245,240,0.6);
+      color: rgba(251,242,202,0.6);
       line-height: 1.6;
     }
 
     /* ── Reviews placeholder section ─────────────── */
     .reviews {
-      background: var(--ice);
+      background: var(--paper);
       padding: 5.5rem 0;
     }
     .reviews-header {
@@ -1372,7 +1375,7 @@ const winterSledClose   = `${base}/2-passengers-sled-close-up-point-barrow.jpeg`
       max-width: 42rem;
       margin: 0 auto;
       text-align: center;
-      box-shadow: 0 2px 16px rgba(13,27,42,0.07), 0 1px 4px rgba(13,27,42,0.04);
+      box-shadow: 0 2px 16px rgba(31,54,58,0.07), 0 1px 4px rgba(31,54,58,0.04);
     }
     .reviews-stars {
       display: flex;
@@ -1380,7 +1383,7 @@ const winterSledClose   = `${base}/2-passengers-sled-close-up-point-barrow.jpeg`
       gap: 0.3rem;
       margin-bottom: 1.125rem;
     }
-    .reviews-stars svg { color: #f4a261; }
+    .reviews-stars svg { color: #FBB03C; }
     .reviews-card h3 {
       font-family: var(--r-serif);
       font-size: 1.25rem;
@@ -1401,7 +1404,7 @@ const winterSledClose   = `${base}/2-passengers-sled-close-up-point-barrow.jpeg`
       align-items: center;
       gap: 0.5rem;
       background: #fff;
-      border: 1.5px solid rgba(13,27,42,0.14);
+      border: 1.5px solid rgba(31,54,58,0.14);
       color: var(--ink);
       font-family: var(--r-sans);
       font-size: 0.875rem;
@@ -1413,7 +1416,7 @@ const winterSledClose   = `${base}/2-passengers-sled-close-up-point-barrow.jpeg`
     }
     .btn-reviews:hover {
       transform: translateY(-2px);
-      box-shadow: 0 8px 24px rgba(13,27,42,0.12);
+      box-shadow: 0 8px 24px rgba(31,54,58,0.12);
     }
 
     /* ── Map panel ───────────────────────────────── */
@@ -1430,7 +1433,7 @@ const winterSledClose   = `${base}/2-passengers-sled-close-up-point-barrow.jpeg`
     .map-panel-img {
       position: relative;
       overflow: hidden;
-      background: #0a1e32;
+      background: #1F363A;
     }
     .map-panel-img img {
       width: 100%;
@@ -1450,7 +1453,7 @@ const winterSledClose   = `${base}/2-passengers-sled-close-up-point-barrow.jpeg`
     .map-panel-text .exp-caption-title { font-size: 1.25rem; margin-bottom: 0.875rem; }
     .map-panel-text p {
       font-size: 0.875rem;
-      color: rgba(245,245,240,0.65);
+      color: rgba(251,242,202,0.65);
       line-height: 1.78;
     }
     @media (min-width: 700px) {
@@ -1467,24 +1470,24 @@ const winterSledClose   = `${base}/2-passengers-sled-close-up-point-barrow.jpeg`
       display: inline-flex;
       align-items: center;
       gap: 0.4rem;
-      background: rgba(8, 19, 32, 0.72);
+      background: rgba(31,54,58, 0.72);
       backdrop-filter: blur(8px);
       -webkit-backdrop-filter: blur(8px);
-      border: 1px solid rgba(78, 205, 196, 0.3);
+      border: 1px solid rgba(0,178,162, 0.3);
       border-radius: 9999px;
       padding: 0.35rem 0.75rem 0.35rem 0.55rem;
       font-family: var(--r-sans);
       font-size: 0.6875rem;
       font-weight: 600;
       letter-spacing: 0.06em;
-      color: rgba(245, 245, 240, 0.9);
+      color: rgba(251,242,202, 0.9);
       text-transform: uppercase;
       pointer-events: none;
       transition: background 0.2s ease, border-color 0.2s ease;
     }
     a.exp-item:hover .webcam-badge {
-      background: rgba(78, 205, 196, 0.18);
-      border-color: rgba(78, 205, 196, 0.6);
+      background: rgba(0,178,162, 0.18);
+      border-color: rgba(0,178,162, 0.6);
     }
     a.exp-item:focus-visible {
       outline: 2px solid var(--teal);
@@ -1494,13 +1497,13 @@ const winterSledClose   = `${base}/2-passengers-sled-close-up-point-barrow.jpeg`
       width: 7px;
       height: 7px;
       border-radius: 50%;
-      background: #4ecdc4;
+      background: #00B2A2;
       flex-shrink: 0;
       animation: live-pulse 2s ease-in-out infinite;
     }
     @keyframes live-pulse {
-      0%, 100% { opacity: 1; box-shadow: 0 0 0 0 rgba(78, 205, 196, 0.5); }
-      50%       { opacity: 0.7; box-shadow: 0 0 0 4px rgba(78, 205, 196, 0); }
+      0%, 100% { opacity: 1; box-shadow: 0 0 0 0 rgba(0,178,162, 0.5); }
+      50%       { opacity: 0.7; box-shadow: 0 0 0 4px rgba(0,178,162, 0); }
     }
 
     /* ── Guide CTA link ──────────────────────────── */
@@ -1515,6 +1518,28 @@ const winterSledClose   = `${base}/2-passengers-sled-close-up-point-barrow.jpeg`
       transition: color 0.2s ease;
     }
     .guide-facebook-link:hover { color: var(--navy); }
+    /* ── Brand palette (Element Agency 2026) · Option B ───────── */
+    .nav-link.active { color: var(--amber); }
+    .nav { background: rgba(41,69,74,0.95); }
+    .hero { background: var(--navy-d); }
+    .hero-overlay-1 { background: linear-gradient(to top, rgba(31,54,58,0.97) 0%, rgba(31,54,58,0.8) 22%, rgba(31,54,58,0.2) 52%, rgba(31,54,58,0.03) 100%); }
+    .hero-overlay-2 { background: radial-gradient(ellipse at 55% 40%, rgba(0,178,162,0.07) 0%, transparent 55%); }
+    .hero-headline em { color: var(--amber); }
+    .label-teal, .exp-caption-label, .tour-photo-card-caption-label, .hero-trust-item svg { color: var(--green); }
+    .hero-location-dot { background: var(--green); }
+    .trust .label-teal, .reviews .label-teal { color: var(--navy); }
+    .btn-teal { background: var(--amber); color: var(--navy); }
+    .btn-teal:hover { box-shadow: 0 8px 28px rgba(251,176,60,0.35); }
+    .btn-ghost-light { border-color: rgba(251,242,202,0.4); }
+    .btn:focus-visible, .nav-link:focus-visible { outline-color: var(--amber); }
+    .nav-link:hover { color: var(--amber); }
+    .tour-book-link, .museum-link, .winter-note a, .tour-card a:not(.btn) { color: var(--navy); }
+    .experience .museum-link { color: var(--green); }
+    .trust-icon { background: rgba(0,178,162,0.12); }
+    .trust-icon svg, .winter-note svg { color: var(--navy); }
+    .booking-glow { background: radial-gradient(ellipse, rgba(0,178,162,0.12) 0%, transparent 65%); }
+    .nav-brand img { height: 2.75rem; width: auto; aspect-ratio: 458 / 459; }
+    .footer-brand img { height: 5.5rem; width: auto; aspect-ratio: 436 / 485; opacity: 0.92; }
   </style>
 </head>
 <body>
@@ -1716,7 +1741,7 @@ const winterSledClose   = `${base}/2-passengers-sled-close-up-point-barrow.jpeg`
         <p class="label label-teal">Choose Your Experience</p>
         <h2 class="h2" id="tours-heading">Arctic Tours</h2>
         <p>All tours depart from Utqiaġvik and are conducted in English. Group sizes and departure windows vary by tour — see each tour for specific availability.</p>
-        <p style="margin-top: 0.75rem; font-size: 0.8375rem; color: rgba(245,245,240,0.45);">
+        <p style="margin-top: 0.75rem; font-size: 0.8375rem; color: rgba(251,242,202,0.45);">
           <span style="color: var(--amber); font-weight: 600;">Small groups fill quickly.</span>
           &nbsp;Reserve before you arrive in Utqiaġvik — tours cannot always be accommodated same-day.
         </p>
@@ -1771,7 +1796,7 @@ const winterSledClose   = `${base}/2-passengers-sled-close-up-point-barrow.jpeg`
           </p>
           <div class="winter-note" role="note">
             <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m8.66-9h-1M4.34 12h-1m14.95 6.36-.7-.7M6.41 6.41l-.7-.7m12.02 0-.7.7M6.41 17.59l-.7.7"/><circle cx="12" cy="12" r="4"/></svg>
-            <span><strong>Winter tours by snowmachine.</strong> In winter conditions, Point Barrow is accessed by snowmachine. Guests ride as passengers on snowmachines or in a sled pulled by a snowmachine, depending on conditions. <strong>Proper Arctic winter clothing is required.</strong> <a href="/tours/point-barrow-arctic-experience#winter" style="color: var(--teal); text-decoration: none; font-weight: 600;">See winter details →</a></span>
+            <span><strong>Winter tours by snowmachine.</strong> In winter conditions, Point Barrow is accessed by snowmachine. Guests ride as passengers on snowmachines or in a sled pulled by a snowmachine, depending on conditions. <strong>Proper Arctic winter clothing is required.</strong> <a href="/tours/point-barrow-arctic-experience#winter" style="color: var(--navy); text-decoration: none; font-weight: 600;">See winter details →</a></span>
           </div>
           <div class="tour-footer">
             <a href="/tours/point-barrow-arctic-experience" class="btn btn-dark-sm">View Tour Details</a>
@@ -2033,18 +2058,18 @@ const winterSledClose   = `${base}/2-passengers-sled-close-up-point-barrow.jpeg`
           </p>
           <div style="margin-bottom: 1.25rem;">
             <p style="font-family: var(--font-body); font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.12em; color: var(--teal); margin-bottom: 0.6rem;">Hours of Operation</p>
-            <table style="font-family: var(--font-body); font-size: 0.8375rem; color: rgba(245,245,240,0.7); border-collapse: collapse; width: 100%;">
+            <table style="font-family: var(--font-body); font-size: 0.8375rem; color: rgba(251,242,202,0.7); border-collapse: collapse; width: 100%;">
               <tbody>
-                <tr><td style="padding: 0.2rem 1rem 0.2rem 0; white-space: nowrap;">Mon – Fri</td><td style="color: rgba(245,245,240,0.9);">8:30 AM – 12:00 PM &nbsp;&amp;&nbsp; 1:00 – 5:00 PM</td></tr>
-                <tr><td style="padding: 0.2rem 1rem 0.2rem 0;">Sat – Sun</td><td style="color: rgba(244,162,97,0.85);">Closed</td></tr>
+                <tr><td style="padding: 0.2rem 1rem 0.2rem 0; white-space: nowrap;">Mon – Fri</td><td style="color: rgba(251,242,202,0.9);">8:30 AM – 12:00 PM &nbsp;&amp;&nbsp; 1:00 – 5:00 PM</td></tr>
+                <tr><td style="padding: 0.2rem 1rem 0.2rem 0;">Sat – Sun</td><td style="color: rgba(251,176,60,0.85);">Closed</td></tr>
               </tbody>
             </table>
           </div>
           <p class="museum-desc" style="margin-bottom: 1.25rem;">
             Robin Mongoyak once served as curator of the Heritage Center, giving him an intimate, firsthand knowledge of every artifact and exhibit on display. A visit with Robin isn't just a tour — it's a guided conversation with someone who helped shape what you're looking at.
           </p>
-          <p style="font-family: var(--font-body); font-size: 0.8375rem; color: rgba(245,245,240,0.55); line-height: 1.65; margin-bottom: 1.25rem;">
-            <strong style="color: rgba(245,245,240,0.75);">Admission:</strong> $20/person, paid at the museum.
+          <p style="font-family: var(--font-body); font-size: 0.8375rem; color: rgba(251,242,202,0.55); line-height: 1.65; margin-bottom: 1.25rem;">
+            <strong style="color: rgba(251,242,202,0.75);">Admission:</strong> $20/person, paid at the museum.
           </p>
           <a
             href="https://share.google/7MUnUHRcQ2Yn4e34w"
@@ -2110,7 +2135,7 @@ const winterSledClose   = `${base}/2-passengers-sled-close-up-point-barrow.jpeg`
   <footer class="footer" role="contentinfo">
     <div class="wrap footer-inner">
       <div class="footer-brand">
-        <img src={logo} alt="" aria-hidden="true" />
+        <img src={footerLogo} alt="" aria-hidden="true" />
         <span class="footer-brand-name">Kiita Tours LLC</span>
       </div>
       <nav class="footer-nav" aria-label="Footer navigation">

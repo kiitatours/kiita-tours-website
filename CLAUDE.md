@@ -31,7 +31,7 @@ Build with craft, not generic templates.
 **Business:** Kiita Tours LLC — small-group Arctic touring company based in Utqiaġvik, Alaska
 **Tour Operator:** Robin Mongoyak (Iñupiat guide)
 **Core value:** Authentic local perspective from someone who lives there
-**Group size:** 1–3 guests
+**Group size:** 1–7 guests, depending on tour (Point Barrow max 3)
 **Tagline:** *"Experience the Arctic. Learn from those who call it home."*
 
 ---
@@ -74,25 +74,46 @@ Do not create random files outside this structure.
 
 ## Brand Assets
 
-Always check:
+Official identity: Element Agency logo package (2026).
 
-brand_assets/
+Source files (local only, git-ignored, never deploy):
 
-If assets exist:
-Use them.
+brand_assets/element-2026/ — original agency package (do not edit, move into public/, or redraw)
 
-If not:
-Use the palette below.
+Web-ready logo files (the only brand files that ship):
 
-### Color palette (exact values)
+public/branding/
 
-#0d1b2a — Arctic navy
-#4ecdc4 — Aurora teal
-#f4a261 — Tundra amber
-#f5f5f0 — Ice white
-#1a1a2e — Near black
+* kiita-tours-icon-dark.svg — header logo (Secondary logo, Beige)
+* kiita-tours-logo-dark.svg — footer logo (Primary logo, Beige)
+* kiita-tours-favicon.ico, kiita-tours-favicon-192.png, kiita-tours-apple-touch-icon.png — favicons (Secondary logo, full color)
+* kiita-tours-logo-primary-600.png — structured-data logo
+* kiita-tours-social-sharing.jpg — 1200×630 share image (homepage, Preparation page)
+
+Logo rules:
+
+* Use the Beige ("For Dark Backgrounds") versions on dark teal
+* Never use the one-color "For Light Backgrounds" logos on dark grounds (bear and arch are knocked out)
+* Never stretch, recolor, or redraw the logo
+* There is no horizontal lockup: header = badge + "Kiita Tours" text
+
+### Color palette (exact values — Element brand guide)
+
+Each page defines these as CSS tokens in :root.
+
+#29454A — Arctic dark teal (--navy) · nav, dark sections, headings on light
+#1F363A — Deep teal (--navy-d) · hero and darkest grounds (derived shade, not in guide)
+#00B2A2 — Aurora teal (--teal) · accents, icons, large text only
+#B1D789 — Light green (--green) · labels/overlines on dark grounds
+#91CA71 — Tundra green · secondary accent
+#FBB03C — Star amber (--amber) · primary CTA buttons (dark-teal text), headline italics
+#FBF2CA — Cream (--ice) · text on dark grounds
+#FBF8EE — Paper (--paper) · light section backgrounds
+#C2BDA0 — Bone beige · borders, muted UI
+#1a1a2e — Near black (--ink) · body text on light
 
 Never substitute colors.
+Never put #00B2A2 as small text on white or on #29454A (fails contrast).
 
 ---
 
@@ -263,17 +284,24 @@ Use this data EXACTLY.
 
 Do not invent tours.
 
-| Tour                           | Duration  | Price                     | Description                       |
-| ------------------------------ | --------- | ------------------------- | --------------------------------- |
-| Utqiaġvik Cultural City Tour   | 1.5–2 hrs | $90/person ($120 minimum) | Cultural locations and daily life |
-| Point Barrow Arctic Experience | 2.5–3 hrs | $150/person               | Northernmost US experience        |
-| Private Cultural Tour          | 2 hrs     | Starting $300             | Custom experience                 |
-| Private Point Barrow           | 3 hrs     | Starting $400             | Custom Arctic journey             |
+| Tour                                     | Duration      | Price                                   | Group size | Season / hours                                   | Description |
+| ---------------------------------------- | ------------- | --------------------------------------- | ---------- | ------------------------------------------------ | ----------- |
+| Utqiaġvik Cultural & Historical Experience | Approx. 4 hrs | $150/person (groups of 2–7) · $200 solo | Max 7      | Year-round, daily 9:00 AM–7:00 PM; museum (Iñupiat Heritage Center) stops weekdays only | Whalebone Arch, Iñupiat Heritage Center, community sites, history and culture |
+| Point Barrow Arctic Experience           | 2.5–3 hrs     | $250/person (all group sizes)           | Max 3      | Mid-April – late October only, daily 9:00 AM–7:00 PM | Northernmost point in the US; snowmachine/sled access in winter conditions |
+
+Page URLs:
+
+/tours/utqiagvik-cultural-city-tour
+/tours/point-barrow-arctic-experience
 
 All tours:
-Max 3 guests
 English
-Year-round weather permitting
+Depart from Utqiaġvik, pickup included
+Weather permitting
+Bookings are requests confirmed by Robin (Google Form)
+Iñupiat Heritage Center admission: $20/person, paid at the museum
+
+There are no private tours on the site.
 
 ---
 
